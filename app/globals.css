@@ -1,0 +1,1011 @@
+/* ============================================================================
+   PartyPlace design system
+   ----------------------------------------------------------------------------
+   NYC marketplace for booking group events at bars & restaurants.
+   Register: celebratory + warm + energetic, but premium and trustworthy.
+
+   One canonical stylesheet. Every existing class name is preserved (and richly
+   restyled) so the rest of the app keeps rendering; new tokens, motion
+   keyframes, and utility classes are additive. Presentation only.
+   ========================================================================== */
+
+/* ----------------------------------------------------------------------------
+   1. Design tokens
+   -------------------------------------------------------------------------- */
+:root {
+  /* Brand */
+  --brand: #E11469;          /* confetti magenta — primary actions, focus, links */
+  --brand-strong: #C40E59;   /* hover / pressed */
+  --brand-2: #7A3DF0;        /* electric violet — gradient partner (nightlife) */
+  --brand-3: #FF6A3D;        /* warm coral — tertiary accent */
+  --gold: #F6B93B;           /* amber / gold — celebratory highlights, confetti, stars */
+
+  /* Soft brand washes (accessible tints for chips / rings / bubbles) */
+  --brand-soft: #FCE4EF;
+  --brand-ink: #B00C50;      /* magenta text-on-light */
+  --brand-2-soft: #ECE4FD;
+  --violet-ink: #5A28C0;     /* violet text-on-light */
+  --brand-3-soft: #FFE7DE;
+  --gold-soft: #FCF1D6;
+
+  /* Surfaces & ink */
+  --bg: #FBF6F3;             /* warm cream canvas */
+  --surface: #FFFFFF;
+  --surface-2: #FDF9F7;      /* subtle raised / alt surface */
+  --ink: #1B1420;            /* warm plum-near-black text */
+  --ink-soft: #6B6472;
+  --ink-faint: #A79FA9;
+  --line: #ECE4DF;           /* warm hairline */
+  --line-strong: #E1D6CE;
+
+  /* Semantic */
+  --green: #12855A; --green-soft: #E2F3EA;
+  --amber: #9A6B00; --amber-soft: #FCF1D6;
+  --red: #C0362B;   --red-soft: #FBE8E6;
+
+  /* Back-compat aliases — a few components reference these token names inline.
+     Keep them pointed at the brand so those inline styles stay on-brand. */
+  --accent: var(--brand);
+  --accent-strong: var(--brand-strong);
+  --accent-ink: #FFFFFF;
+  --accent-soft: var(--brand-soft);
+  --violet: var(--brand-2);
+  --violet-soft: var(--brand-2-soft);
+
+  /* Signature gradients */
+  --grad-brand: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
+  --grad-party: linear-gradient(135deg, var(--brand) 0%, var(--brand-3) 52%, var(--gold) 100%);
+
+  /* Type — bound to the next/font CSS variables set on <html>. */
+  --font-display: 'Bricolage Grotesque', 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'Geist Mono', 'JetBrains Mono', ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, monospace;
+  --mono: var(--font-mono);
+
+  /* Radii */
+  --r-card: 16px;
+  --r-control: 11px;
+  --r-pill: 999px;
+  --r-chip: 8px;
+  --radius: 11px; /* back-compat */
+
+  /* Shadows — warm plum-tinted (rgba of the ink, never pure black) */
+  --shadow-sm: 0 1px 2px rgba(27,20,32,0.06), 0 1px 3px rgba(27,20,32,0.05);
+  --shadow: 0 2px 6px rgba(27,20,32,0.05), 0 10px 26px rgba(27,20,32,0.07);
+  --shadow-lg: 0 10px 24px rgba(27,20,32,0.10), 0 28px 56px rgba(27,20,32,0.12);
+  --shadow-brand: 0 8px 22px rgba(225,20,105,0.30), 0 2px 8px rgba(122,61,240,0.22);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-hover: 140ms;
+  --dur-el: 220ms;
+  --dur-enter: 420ms;
+}
+
+/* ----------------------------------------------------------------------------
+   2. Base / reset
+   -------------------------------------------------------------------------- */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Ambient warm glow behind everything — premium, subtle. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(1100px 520px at 100% -12%, rgba(122,61,240,0.06), transparent 60%),
+    radial-gradient(900px 500px at -10% 6%, rgba(225,20,105,0.055), transparent 55%);
+}
+
+::selection { background: var(--brand-soft); color: var(--brand-ink); }
+
+/* ----------------------------------------------------------------------------
+   3. Typography
+   -------------------------------------------------------------------------- */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.15;
+  margin: 0 0 6px;
+}
+h1 { font-size: clamp(26px, 3vw, 32px); font-weight: 800; letter-spacing: -0.022em; }
+h2 { font-size: 21px; letter-spacing: -0.018em; margin-bottom: 8px; }
+h3 { font-size: 16px; letter-spacing: -0.012em; margin-bottom: 6px; }
+p { margin: 0 0 10px; }
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  padding: 1px 6px;
+  border-radius: 6px;
+  color: var(--brand-ink);
+}
+
+a { color: var(--brand); text-decoration: none; }
+/* Links get a growing underline — but not buttons, brand, or chips. */
+a:not(.btn):not(.brand):not(.stat-chip) {
+  background-image: linear-gradient(var(--brand), var(--brand));
+  background-size: 0% 1.5px;
+  background-position: 0 calc(100% - 1px);
+  background-repeat: no-repeat;
+  transition: background-size var(--dur-el) var(--ease-out), color var(--dur-hover) ease;
+}
+a:not(.btn):not(.brand):not(.stat-chip):hover { background-size: 100% 1.5px; }
+
+/* ----------------------------------------------------------------------------
+   4. Layout — container, main, topbar, footer
+   -------------------------------------------------------------------------- */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.main { padding-top: 30px; padding-bottom: 56px; min-height: calc(100vh - 132px); }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: saturate(1.4) blur(14px);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 1px 0 rgba(27,20,32,0.02), 0 6px 20px rgba(27,20,32,0.035);
+}
+.topbar-inner { display: flex; align-items: center; justify-content: space-between; height: 62px; gap: 16px; }
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.brand:hover { color: var(--ink); }
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  color: #fff;
+  flex: 0 0 auto;
+  background: var(--grad-brand);
+  background-size: 220% 220%;
+  box-shadow: var(--shadow-brand);
+  animation: gradientShift 7s var(--ease-out) infinite;
+}
+.brand-mark svg { width: 19px; height: 19px; display: block; }
+.brand-word { line-height: 1; }
+.brand-word small {
+  display: block;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-top: 2px;
+}
+
+.topbar-nav { display: flex; gap: 14px; align-items: center; }
+.nav-link {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ink-soft);
+  transition: color var(--dur-hover) ease;
+}
+.nav-link:hover { color: var(--brand); }
+
+.footer {
+  padding: 22px 24px 34px;
+  color: var(--ink-faint);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+}
+.footer-dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--grad-brand);
+  display: inline-block; flex: 0 0 auto;
+}
+.footer strong { color: var(--ink-soft); font-weight: 600; }
+
+/* ----------------------------------------------------------------------------
+   5. Hero (dashboard reference implementation)
+   -------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  padding: clamp(28px, 5vw, 52px);
+  margin-bottom: 26px;
+  color: #fff;
+  background: var(--grad-brand);
+  background-size: 160% 160%;
+  animation: gradientShift 16s var(--ease-out) infinite;
+  box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255,255,255,0.14);
+  isolation: isolate;
+}
+.hero::after {
+  /* glossy top-light sheen */
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(120% 120% at 12% -20%, rgba(255,255,255,0.28), transparent 45%),
+    radial-gradient(90% 90% at 108% 120%, rgba(246,185,59,0.30), transparent 50%);
+}
+.hero-inner { position: relative; z-index: 2; max-width: 720px; }
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 6px 13px;
+  border-radius: var(--r-pill);
+  color: #fff;
+  background: rgba(255,255,255,0.16);
+  border: 1px solid rgba(255,255,255,0.28);
+  backdrop-filter: blur(6px);
+}
+.hero-eyebrow svg { width: 14px; height: 14px; }
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(30px, 4.6vw, 50px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #fff;
+  margin: 18px 0 0;
+  text-wrap: balance;
+}
+.hero-em { color: var(--gold); }
+.hero-sub {
+  font-size: clamp(15px, 1.6vw, 18px);
+  line-height: 1.55;
+  color: rgba(255,255,255,0.92);
+  margin: 16px 0 0;
+  max-width: 560px;
+}
+.hero-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 26px; }
+.hero-meta { font-size: 13.5px; font-weight: 600; color: rgba(255,255,255,0.86); }
+.hero-meta b { font-weight: 800; }
+
+/* Decorative confetti in the hero corners — CSS-only idle motion. */
+.hero-confetti { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.confetti-bit {
+  position: absolute;
+  width: 11px; height: 11px;
+  border-radius: 3px;
+  opacity: 0.92;
+  box-shadow: 0 2px 6px rgba(27,20,32,0.16);
+  animation: floaty 5s var(--ease-out) infinite;
+}
+
+/* ----------------------------------------------------------------------------
+   6. Cards
+   -------------------------------------------------------------------------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow);
+  transition: box-shadow var(--dur-el) var(--ease-out), border-color var(--dur-el) var(--ease-out);
+}
+.card-pad { padding: 22px; }
+.card + .card { margin-top: 16px; }
+
+/* Interactive cards (dashboard, clickable rows) genuinely lift on hover. */
+.lift { transition: transform var(--dur-el) var(--ease-out), box-shadow var(--dur-el) var(--ease-out), border-color var(--dur-el) var(--ease-out); }
+.lift:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--line-strong); }
+
+/* Notice / warning card (memory-backend banner) */
+.notice {
+  border-color: var(--gold);
+  background:
+    linear-gradient(0deg, var(--surface), var(--surface)) padding-box,
+    var(--surface);
+  position: relative;
+  padding-left: 20px;
+}
+.notice::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 4px;
+  border-radius: 4px 0 0 4px;
+  background: var(--gold);
+}
+.notice svg { color: var(--amber); flex: 0 0 auto; }
+
+/* ----------------------------------------------------------------------------
+   7. Buttons
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-control);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1;
+  padding: 10px 16px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform var(--dur-hover) var(--ease-out),
+              box-shadow var(--dur-hover) var(--ease-out),
+              background var(--dur-hover) ease,
+              border-color var(--dur-hover) ease,
+              color var(--dur-hover) ease;
+}
+.btn svg { width: 15px; height: 15px; flex: 0 0 auto; }
+.btn:hover { background: var(--surface-2); border-color: var(--brand); color: var(--brand-ink); transform: translateY(-1px); box-shadow: var(--shadow-sm); text-decoration: none; }
+.btn:active { transform: translateY(0) scale(0.985); }
+.btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--brand-soft); border-color: var(--brand); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; filter: saturate(0.7); }
+.btn:disabled:hover { background: var(--surface); border-color: var(--line-strong); color: var(--ink); transform: none; box-shadow: none; }
+
+.btn-primary {
+  border-color: transparent;
+  color: #fff;
+  background: var(--grad-brand);
+  background-size: 160% 160%;
+  background-position: 0% 0%;
+  box-shadow: 0 2px 8px rgba(225,20,105,0.28);
+}
+.btn-primary:hover { color: #fff; background-position: 100% 100%; transform: translateY(-1px); box-shadow: var(--shadow-brand); border-color: transparent; }
+.btn-primary:active { transform: translateY(0) scale(0.985); }
+.btn-primary:disabled:hover { color: #fff; background: var(--grad-brand); transform: none; box-shadow: none; }
+
+/* White CTA for use on the gradient hero */
+.btn-on-brand {
+  background: #fff;
+  color: var(--brand);
+  border-color: transparent;
+  box-shadow: 0 8px 22px rgba(27,20,32,0.20);
+}
+.btn-on-brand:hover { background: #fff; color: var(--brand-strong); border-color: transparent; transform: translateY(-2px); box-shadow: 0 12px 30px rgba(27,20,32,0.26); }
+
+.btn-danger { color: var(--red); border-color: var(--line-strong); }
+.btn-danger:hover { color: #fff; background: var(--red); border-color: var(--red); }
+
+.btn-sm { padding: 7px 12px; font-size: 13px; border-radius: 9px; gap: 5px; }
+.btn-sm svg { width: 14px; height: 14px; }
+.btn-lg { padding: 14px 24px; font-size: 15.5px; border-radius: 12px; gap: 9px; }
+.btn-lg svg { width: 17px; height: 17px; }
+
+/* ----------------------------------------------------------------------------
+   8. Inputs & fields
+   -------------------------------------------------------------------------- */
+label.field-label {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.field-help { color: var(--ink-soft); font-size: 13px; margin: -3px 0 7px; }
+
+.input, textarea.input, select.input {
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-control);
+  padding: 10px 13px;
+  outline: none;
+  transition: border-color var(--dur-hover) ease, box-shadow var(--dur-hover) ease, background var(--dur-el) ease;
+}
+.input::placeholder, textarea.input::placeholder { color: var(--ink-faint); }
+.input:hover:not(:focus) { border-color: var(--line-strong); }
+.input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+textarea.input { resize: vertical; min-height: 78px; line-height: 1.5; }
+select.input { cursor: pointer; }
+.input-error, .input-error:focus { border-color: var(--red); box-shadow: 0 0 0 3px var(--red-soft); }
+
+.field { margin-bottom: 18px; }
+.field-error { color: var(--red); font-size: 13px; margin-top: 5px; font-weight: 500; }
+
+/* AI-filled flash: applied briefly when the assistant / document writes a field. */
+@keyframes fieldFlash {
+  0%   { background: var(--brand-soft); box-shadow: 0 0 0 3px var(--brand-soft); }
+  100% { background: var(--surface); box-shadow: 0 0 0 0 rgba(225,20,105,0); }
+}
+.flash { animation: fieldFlash 1.6s var(--ease-out); }
+
+/* ----------------------------------------------------------------------------
+   9. Choice rows (radio / checkbox groups)
+   -------------------------------------------------------------------------- */
+.choice-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 8px;
+  font-size: 14px;
+  border-radius: var(--r-chip);
+  cursor: pointer;
+  transition: background var(--dur-hover) ease;
+}
+.choice-row:hover { background: var(--surface-2); }
+.choice-row input { accent-color: var(--brand); width: 16px; height: 16px; cursor: pointer; }
+
+/* ----------------------------------------------------------------------------
+   10. Badges
+   -------------------------------------------------------------------------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.5;
+  border-radius: var(--r-pill);
+  padding: 2px 9px;
+  box-shadow: inset 0 0 0 1px rgba(27,20,32,0.04);
+}
+.badge-manual    { background: #F1EAE5; color: var(--ink-soft); }
+.badge-assistant { background: var(--brand-soft); color: var(--brand-ink); }
+.badge-document  { background: var(--brand-2-soft); color: var(--violet-ink); }
+.badge-mixed     { background: var(--gold-soft); color: var(--amber); }
+.badge-live      { background: var(--green-soft); color: var(--green); }
+.badge-offline   { background: var(--amber-soft); color: var(--amber); }
+.badge-required  { background: var(--red-soft); color: var(--red); }
+
+/* ----------------------------------------------------------------------------
+   11. Tables
+   -------------------------------------------------------------------------- */
+table.table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.table th {
+  text-align: left;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-faint);
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.table td { padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.table tr:last-child td { border-bottom: none; }
+.table tbody tr { transition: background var(--dur-hover) ease; }
+.table tr.clickable { cursor: pointer; }
+.table tr.clickable:hover td { background: var(--surface-2); }
+
+/* ----------------------------------------------------------------------------
+   12. Page header, grids, helpers
+   -------------------------------------------------------------------------- */
+.page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+.page-head .sub, .sub { color: var(--ink-soft); font-size: 15px; margin: 6px 0 0; }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.spread { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.stack { display: grid; gap: 16px; }
+.muted { color: var(--ink-soft); }
+.faint { color: var(--ink-faint); font-size: 13px; }
+.mono { font-family: var(--font-mono); font-size: 13px; letter-spacing: -0.01em; }
+
+/* Little stat chips (dashboard form cards) */
+.chip-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.stat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  padding: 4px 11px;
+}
+.stat-chip svg { width: 13px; height: 13px; color: var(--brand); flex: 0 0 auto; }
+.stat-chip b { color: var(--ink); font-weight: 700; }
+
+/* Dashboard form card */
+.form-card { display: flex; flex-direction: column; gap: 14px; min-height: 200px; position: relative; overflow: hidden; }
+.form-card::before {
+  content: '';
+  position: absolute; inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--grad-brand);
+  opacity: 0;
+  transition: opacity var(--dur-el) var(--ease-out);
+}
+.form-card:hover::before { opacity: 1; }
+.form-card-title { margin: 0; font-size: 18px; }
+.form-card-title a { color: var(--ink); }
+.form-card-title a:hover { color: var(--brand); }
+.form-card-desc { margin: 0; font-size: 14px; line-height: 1.5; }
+.form-card-foot { margin-top: auto; display: flex; flex-direction: column; gap: 13px; }
+.form-card-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.created { font-size: 12.5px; color: var(--ink-faint); display: inline-flex; align-items: center; gap: 6px; }
+.created svg { width: 13px; height: 13px; }
+
+/* ----------------------------------------------------------------------------
+   13. Fill page split layout
+   -------------------------------------------------------------------------- */
+.fill-layout { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 20px; align-items: start; }
+@media (max-width: 980px) { .fill-layout { grid-template-columns: 1fr; } }
+
+/* ----------------------------------------------------------------------------
+   14. Progress bar
+   -------------------------------------------------------------------------- */
+.progress-wrap {
+  background: var(--line);
+  border-radius: var(--r-pill);
+  height: 8px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(27,20,32,0.06);
+}
+.progress-bar {
+  position: relative;
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: var(--grad-brand);
+  background-size: 200% 100%;
+  transition: width 0.4s var(--ease-out);
+  overflow: hidden;
+}
+.progress-bar::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 1.8s var(--ease-out) infinite;
+}
+
+/* ----------------------------------------------------------------------------
+   15. Chat
+   -------------------------------------------------------------------------- */
+.chat { display: flex; flex-direction: column; height: 640px; overflow: hidden; }
+.chat-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
+}
+.chat-head strong { font-family: var(--font-display); font-weight: 700; font-size: 15px; }
+.chat-scroll { flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 12px; scroll-behavior: smooth; }
+.chat-scroll::-webkit-scrollbar { width: 9px; }
+.chat-scroll::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 99px; border: 2px solid var(--surface); }
+
+.bubble {
+  max-width: 88%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  animation: popIn var(--dur-el) var(--ease-spring) backwards;
+}
+.bubble-user {
+  align-self: flex-end;
+  background: var(--grad-brand);
+  color: #fff;
+  border-bottom-right-radius: 5px;
+  box-shadow: 0 3px 10px rgba(225,20,105,0.24);
+}
+.bubble-assistant {
+  align-self: flex-start;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-bottom-left-radius: 5px;
+}
+.bubble-system {
+  align-self: center;
+  background: var(--brand-2-soft);
+  color: var(--violet-ink);
+  font-size: 13px;
+  border-radius: 10px;
+  text-align: center;
+}
+.chat-foot { border-top: 1px solid var(--line); padding: 12px 14px; background: var(--surface-2); }
+.chat-input-row { display: flex; gap: 8px; }
+.chat-usage { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-faint); margin-top: 8px; display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* ----------------------------------------------------------------------------
+   16. Typing dots
+   -------------------------------------------------------------------------- */
+@keyframes blink { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
+.typing span { animation: blink 1.2s infinite; display: inline-block; color: var(--brand); }
+.typing span:nth-child(2) { animation-delay: 0.2s; }
+.typing span:nth-child(3) { animation-delay: 0.4s; }
+
+/* ----------------------------------------------------------------------------
+   17. Drop zone
+   -------------------------------------------------------------------------- */
+.dropzone {
+  border: 1.5px dashed var(--line-strong);
+  border-radius: var(--r-control);
+  padding: 12px 14px;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 13px;
+  cursor: pointer;
+  background: var(--surface);
+  transition: border-color var(--dur-hover) ease, background var(--dur-hover) ease, color var(--dur-hover) ease;
+}
+.dropzone:hover, .dropzone.drag {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+}
+
+/* ----------------------------------------------------------------------------
+   18. Review rows (extraction proposals / submit confirmation)
+   -------------------------------------------------------------------------- */
+.review-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 14px;
+}
+.review-row:last-child { border-bottom: none; }
+
+/* ----------------------------------------------------------------------------
+   19. Empty states
+   -------------------------------------------------------------------------- */
+.empty { text-align: center; color: var(--ink-soft); padding: 52px 20px; }
+.empty .big {
+  font-size: 40px;
+  margin-bottom: 12px;
+  display: inline-block;
+  animation: floaty 4.5s var(--ease-out) infinite;
+}
+
+/* ----------------------------------------------------------------------------
+   20. Builder question rows
+   -------------------------------------------------------------------------- */
+.qrow {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: var(--surface-2);
+  transition: border-color var(--dur-hover) ease, box-shadow var(--dur-hover) ease;
+}
+.qrow:hover { border-color: var(--line-strong); box-shadow: var(--shadow-sm); }
+.qrow + .qrow { margin-top: 12px; }
+.qrow-head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.qrow-head .input { flex: 1; min-width: 160px; }
+
+/* ----------------------------------------------------------------------------
+   21. Motion — keyframes
+   -------------------------------------------------------------------------- */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes popIn {
+  0%   { opacity: 0; transform: scale(0.9); }
+  60%  { transform: scale(1.02); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes sparkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.8); }
+  50%      { opacity: 1; transform: scale(1.15); }
+}
+@keyframes confettiFall {
+  0%   { transform: translateY(-12%) rotate(0deg); opacity: 0; }
+  12%  { opacity: 1; }
+  100% { transform: translateY(240px) rotate(360deg); opacity: 0; }
+}
+
+/* ----------------------------------------------------------------------------
+   22. Motion — utility classes
+   -------------------------------------------------------------------------- */
+.anim-in { animation: fadeInUp var(--dur-enter) var(--ease-out) backwards; }
+.anim-pop { animation: popIn var(--dur-el) var(--ease-spring) backwards; }
+.floaty { animation: floaty 4s var(--ease-out) infinite; }
+.sparkle { animation: sparkle 2.4s var(--ease-out) infinite; }
+
+/* Staggered entrances for lists / grids. */
+.stagger > * { animation: fadeInUp var(--dur-enter) var(--ease-out) backwards; }
+.stagger > *:nth-child(1)  { animation-delay: 0.03s; }
+.stagger > *:nth-child(2)  { animation-delay: 0.09s; }
+.stagger > *:nth-child(3)  { animation-delay: 0.15s; }
+.stagger > *:nth-child(4)  { animation-delay: 0.21s; }
+.stagger > *:nth-child(5)  { animation-delay: 0.27s; }
+.stagger > *:nth-child(6)  { animation-delay: 0.33s; }
+.stagger > *:nth-child(7)  { animation-delay: 0.39s; }
+.stagger > *:nth-child(8)  { animation-delay: 0.45s; }
+.stagger > *:nth-child(9)  { animation-delay: 0.51s; }
+.stagger > *:nth-child(n+10) { animation-delay: 0.57s; }
+
+/* Skeleton / shimmer loading affordances (additive). */
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--line), var(--surface-2), var(--line));
+  background-size: 200% 100%;
+  animation: shimmer 1.4s var(--ease-out) infinite;
+  border-radius: var(--r-chip);
+  color: transparent;
+}
+
+/* Gradient text utility */
+.grad-text {
+  background: var(--grad-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* ----------------------------------------------------------------------------
+   23. Reduced motion — neutralize transforms & animations
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .anim-in, .anim-pop, .bubble, .stagger > * { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .floaty, .sparkle, .confetti-bit, .empty .big, .brand-mark, .hero, .progress-bar::after { animation: none !important; }
+  .btn:hover, .btn-primary:hover, .btn-on-brand:hover, .lift:hover, .card:hover { transform: none !important; }
+  .lead-chip::after { animation: none !important; }
+  .icon-btn:hover { transform: none !important; }
+}
+
+/* ----------------------------------------------------------------------------
+   24. Sticky assistant column (fill page)
+   ----------------------------------------------------------------------------
+   The assistant sits in the right grid track of .fill-layout. On wide screens
+   it sticks below the topbar as the form scrolls; below the split breakpoint it
+   returns to normal flow above/below the form. (The .chat keeps its own
+   internal scroll, so a tall transcript never grows the sticky box.)
+   -------------------------------------------------------------------------- */
+.fill-aside { align-self: start; }
+@media (min-width: 980px) {
+  .fill-aside { position: sticky; top: 86px; }
+}
+
+/* ----------------------------------------------------------------------------
+   25. Lead-value chip — celebratory gold "Est. event value $2,700"
+   -------------------------------------------------------------------------- */
+.lead-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: var(--amber);
+  padding: 6px 13px;
+  border-radius: var(--r-pill);
+  background: linear-gradient(135deg, var(--gold-soft) 0%, #FFF8E8 100%);
+  border: 1px solid var(--gold);
+  box-shadow: 0 2px 9px rgba(246,185,59,0.28), inset 0 1px 0 rgba(255,255,255,0.65);
+  overflow: hidden;
+  isolation: isolate;
+}
+.lead-chip svg { width: 14px; height: 14px; color: var(--gold); flex: 0 0 auto; }
+.lead-chip b { font-weight: 800; color: #7A5200; }
+/* A slow celebratory sheen sweeping across the chip (neutralized by reduced-motion). */
+.lead-chip::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.55) 50%, transparent 65%);
+  background-size: 220% 100%;
+  animation: shimmer 3.6s var(--ease-out) infinite;
+}
+/* Larger hero variant (e.g. atop a submission detail). */
+.lead-chip-lg { font-size: 15px; padding: 8px 16px; gap: 8px; }
+.lead-chip-lg svg { width: 16px; height: 16px; }
+
+/* ----------------------------------------------------------------------------
+   26. Inline evidence line (always-visible extraction provenance)
+   ----------------------------------------------------------------------------
+   Replaces the old hover-to-reveal evidence: a muted italic quote shown under
+   an extraction proposal, with a quote-bar down the left so it reads as a
+   citation from the source document.
+   -------------------------------------------------------------------------- */
+.ev-inline {
+  display: block;
+  margin-top: 4px;
+  padding-left: 9px;
+  border-left: 2px solid var(--line-strong);
+  font-size: 12.5px;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+/* ----------------------------------------------------------------------------
+   27. Submissions toolbar (sort / filter / search) + lead-rank badge
+   ----------------------------------------------------------------------------
+   <select> and <input> inside keep their existing .input styling; the toolbar
+   only overrides width so controls size to content instead of filling the row.
+   -------------------------------------------------------------------------- */
+.subs-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.subs-toolbar .input { width: auto; }
+.subs-toolbar select.input { flex: 0 0 auto; min-width: 150px; }
+.subs-toolbar .subs-search { flex: 1 1 220px; min-width: 160px; max-width: 340px; }
+.subs-toolbar-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.subs-spacer { flex: 1 1 auto; } /* pushes trailing controls to the right */
+
+/* Lead-rank badge — a small gold pill ranking a submission by estimated value.
+   Pairs with the .badge family; .badge-lead is a badge color, .lead-rank is a
+   standalone rank pill (with a gradient .lead-rank-top for the #1 lead). */
+.badge-lead { background: var(--gold-soft); color: var(--amber); box-shadow: inset 0 0 0 1px rgba(246,185,59,0.42); }
+.lead-rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: var(--r-pill);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--gold-soft);
+  box-shadow: inset 0 0 0 1px rgba(246,185,59,0.45);
+}
+.lead-rank-top {
+  color: #fff;
+  background: var(--grad-party);
+  box-shadow: 0 2px 8px rgba(246,185,59,0.40);
+}
+
+/* ----------------------------------------------------------------------------
+   28. Icon buttons (card edit / duplicate / delete)
+   -------------------------------------------------------------------------- */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: transform var(--dur-hover) var(--ease-out),
+              box-shadow var(--dur-hover) var(--ease-out),
+              background var(--dur-hover) ease,
+              border-color var(--dur-hover) ease,
+              color var(--dur-hover) ease;
+}
+.icon-btn svg { width: 15px; height: 15px; flex: 0 0 auto; }
+.icon-btn:hover { color: var(--brand-ink); border-color: var(--brand); background: var(--surface-2); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.icon-btn:active { transform: translateY(0) scale(0.96); }
+.icon-btn:focus-visible { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+.icon-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+.icon-btn-danger:hover { color: #fff; background: var(--red); border-color: var(--red); }
+
+/* ----------------------------------------------------------------------------
+   29. Accessibility — strong keyboard focus rings + grouped-choice fieldsets
+   ----------------------------------------------------------------------------
+   :focus-visible fires only for keyboard nav, so mouse users never see rings.
+   Text .input keeps its existing focus treatment (§8); these cover links, native
+   radios/checkboxes, choice rows, and the dropzone.
+   -------------------------------------------------------------------------- */
+a:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--brand-soft);
+  border-radius: 5px;
+}
+.input:focus-visible, textarea.input:focus-visible, select.input:focus-visible {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-soft);
+}
+input[type="checkbox"]:focus-visible, input[type="radio"]:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+.choice-row:focus-within { background: var(--surface-2); box-shadow: 0 0 0 3px var(--brand-soft); }
+.dropzone:focus-visible { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+
+/* Grouped choices as a fieldset: strip the native chrome and make the legend
+   read exactly like a .field-label, so a radio/checkbox group is a labeled,
+   screen-reader-friendly group without changing the visual language. */
+fieldset.choice-group {
+  border: none;
+  margin: 0 0 18px;
+  padding: 0;
+  min-width: 0; /* let the fieldset shrink inside flex/grid */
+}
+fieldset.choice-group > legend {
+  display: block;
+  float: none;
+  width: 100%;
+  padding: 0;
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ink);
+}
