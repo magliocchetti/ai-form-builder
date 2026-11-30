@@ -1,6 +1,6 @@
 # AI Form Builder
 
-A small web app for **creating forms** — by hand, from a description, or from an uploaded document — and **completing them three ways**: traditional controls, a conversational AI assistant, or by uploading a document the AI reads. Either side accepts **one or several** documents at once, merged into a single result. Built for PartyPlace as a group-event-inquiry tool, but the form engine itself is generic.
+A small web app for **creating forms** — by hand, from a description, or from an uploaded document — and **completing them three ways**: traditional controls, a conversational AI assistant, or by uploading a document the AI reads. Either side accepts **one or several** documents at once, merged into a single result. The demo content is a group-event inquiry form, but the form engine itself is generic.
 
 ## Quick start
 
@@ -20,7 +20,7 @@ npm run typecheck   # tsc --strict
 npm run build        # production build
 ```
 
-## Core requirements
+## Features
 
 - **Dashboard** (`/`): create a form, list existing forms with question/submission counts, open a form to view its submitted answers.
 - **8 question types**: short text, long text, number, date, single-select (radio), dropdown, multi-select (checkboxes), yes/no — each with a required flag, options where applicable, and optional help text.
@@ -68,7 +68,7 @@ The form builder's "Draft with AI" panel has the same shared drop zone: drop an 
 
 The `samples/create/` folder also has documents for this direction: a **PDF** paper intake form to replicate (`samples/create/paper-intake-form.pdf`), a photographed/scanned booking form **image** (`samples/create/booking-form-scan.jpg`), and a plain-text **brief** describing a form to build (`samples/create/form-request.md`).
 
-## Beyond the brief
+## Beyond the basics
 
 - **"Draft with AI"** in the form builder — describe the form in a sentence, **or drop one or more documents**, and Claude drafts the title, description, and 3–12 questions straight into the editor, which you can still edit by hand before creating.
 - **Answer provenance** — every field records whether it was filled manually, by the assistant, or from a document (`manual` / `assistant` / `document`, or `mixed` at the submission level); visible as per-field badges while filling and on every stored submission.

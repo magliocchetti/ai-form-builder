@@ -13,6 +13,6 @@ Ready-to-try files for exercising document upload end to end: `fill/` documents 
 
 ## create/
 
-- `paper-intake-form.pdf` — a clean PDF export of PartyPlace's own paper booking form; the AI rebuilds it as a digital form with matching fields and checkbox options.
+- `paper-intake-form.pdf` — a clean PDF export of a venue's paper booking form; the AI rebuilds it as a digital form with matching fields and checkbox options.
 - `booking-form-scan.jpg` — a photographed/scanned image of the same booking form; proves the rebuild works from an image, not just a clean PDF.
 - `form-request.md` — a plain-text brief describing a post-workshop feedback form (no form included, just a list of what to collect); the AI turns the description into question types and options.
