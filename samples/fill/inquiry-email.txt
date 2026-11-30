@@ -1,5 +1,5 @@
 From: Dana Whitfield <dana.whitfield@brightloop.io>
-To: events@partyplace.example
+To: events@eventdesk.example
 Subject: Holiday party for our NYC team — mid December
 
 Hi there,

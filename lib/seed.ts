@@ -1,4 +1,4 @@
-// Seed content: a PartyPlace-flavored event inquiry form (the kind a venue
+// Seed content: a group-event inquiry form (the kind a venue
 // would send to a group-event lead) plus a generic second form, and a couple
 // of example submissions so the dashboard isn't empty on first boot.
 //

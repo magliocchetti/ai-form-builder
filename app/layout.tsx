@@ -25,7 +25,7 @@ const mono = Geist_Mono({
 });
 
 export const metadata = {
-  title: 'PartyPlace — Group events, booked',
+  title: 'EventDesk — Group events, booked',
   description:
     'Easy reservations for groups, parties & events. Create a form and let guests fill it by hand, by chat, or by document.',
 };
@@ -36,7 +36,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <header className="topbar">
           <div className="container topbar-inner">
-            <Link href="/" className="brand" aria-label="PartyPlace home">
+            <Link href="/" className="brand" aria-label="EventDesk home">
               <span className="brand-mark" aria-hidden>
                 <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path
@@ -48,7 +48,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 </svg>
               </span>
               <span className="brand-word">
-                PartyPlace
+                EventDesk
                 <small>Group events, booked</small>
               </span>
             </Link>
@@ -67,7 +67,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <footer className="footer container">
           <span className="footer-dot" aria-hidden />
           <span>
-            <strong>PartyPlace</strong> · Easy reservations for groups, parties &amp; events
+            <strong>EventDesk</strong> · Easy reservations for groups, parties &amp; events
           </span>
           <span style={{ marginLeft: 'auto' }}>Giovanni Magliocchetti</span>
         </footer>

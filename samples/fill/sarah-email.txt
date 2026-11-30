@@ -1,5 +1,5 @@
 From: Sarah Kim <sarah.kim@gmail.com>
-To: events@partyplace.example
+To: events@eventdesk.example
 Subject: My 30th birthday — West Village?
 
 Hi there,
